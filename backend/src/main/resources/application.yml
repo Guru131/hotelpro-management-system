@@ -1,0 +1,97 @@
+server:
+  port: 8060
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: hotel-management
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/hotel_management?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    username: root
+    password: Vmk@#$2024
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        default_batch_fetch_size: 25
+    open-in-view: false
+
+  # Email (SMTP) Configuration
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: guru.vmkit@gmail.com          # REPLACE with actual email
+    password: ewdt lbso xkun rqjr             # REPLACE with Gmail App Password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: false
+  
+  # Quartz Scheduler
+  quartz:
+    job-store-type: memory
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: HotelScheduler
+            instanceId: AUTO
+          threadPool:
+            threadCount: 5
+
+# JWT Configuration
+jwt:
+  secret: 4a8bE9cFgH2kLmN5pQrStUvWxYz1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcd  # 64-char secret
+  expiration: 86400000        # 24 hours (ms)
+  refresh-expiration: 604800000  # 7 days (ms)
+
+# Twilio (WhatsApp / SMS) — REPLACE with actual credentials
+twilio:
+  account-sid: YOUR_TWILIO_ACCOUNT_SID
+  auth-token: YOUR_TWILIO_AUTH_TOKEN
+  phone-number: whatsapp:+14155238886   # Twilio Sandbox number
+  enabled: false                         # Set true when credentials configured
+
+# App-specific config
+app:
+  frontend-url: http://localhost:5173
+  timezone: Asia/Kolkata
+  currency: INR
+  default-page-size: 20
+
+# Springdoc Swagger UI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.hotel: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
